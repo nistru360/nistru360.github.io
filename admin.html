@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Добавить новость — Nistru360</title>
+<style>
+:root{--ink:#10243b;--muted:#566779;--paper:#f2f5f8;--surface:#fff;--line:#d3dce6;--navy:#0F3D6E;--accent:#F07B2B}
+@media(prefers-color-scheme:dark){:root{--ink:#e7edf4;--muted:#9db0c4;--paper:#0b1623;--surface:#112033;--line:#233851;--navy:#1d5fa6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px}
+p.hint{color:var(--muted);margin:0 0 24px}
+label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--navy)}
+textarea{min-height:180px;resize:vertical}
+.row{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.row{grid-template-columns:90px 1fr 1fr}}
+.btn{display:inline-block;padding:13px 22px;border:0;border-radius:6px;font:700 16px system-ui,sans-serif;cursor:pointer;margin-top:22px;margin-right:10px;text-decoration:none}
+.btn-main{background:var(--accent);color:#1a0e04}
+.btn-alt{background:var(--navy);color:#fff}
+.err{color:#c0392b;font-size:14px;margin-top:6px;min-height:1em}
+pre{background:#0a2a4d;color:#e7f0f9;padding:16px;border-radius:6px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+ol{padding-left:1.2em;color:var(--muted)}
+.box{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Добавить новость</h1>
+  <p class="hint">Заполните форму, скопируйте готовый блок и вставьте его в файл <code>news.js</code> на GitHub.</p>
+
+  <div class="row">
+    <div><label for="emoji">Смайлик</label><input id="emoji" value="🚨" maxlength="4"></div>
+    <div><label for="cat">Рубрика</label>
+      <input id="cat" list="cats" value="Происшествия">
+      <datalist id="cats"><option>Происшествия</option><option>Политика</option><option>Экономика</option><option>Общество</option><option>Спорт</option><option>Культура</option><option>Погода</option><option>Гагаузия</option></datalist>
+    </div>
+    <div><label for="date">Дата</label><input id="date" type="date"></div>
+  </div>
+
+  <label for="title">Заголовок</label>
+  <input id="title" placeholder="Коротко и по делу">
+  <div class="err" id="e-title"></div>
+
+  <label for="text">Текст</label>
+  <textarea id="text" placeholder="Абзацы разделяйте пустой строкой.&#10;Строки, начинающиеся с «- », станут списком."></textarea>
+  <div class="err" id="e-text"></div>
+
+  <label for="source">Источник <small>(необязательно)</small></label>
+  <input id="source" placeholder="Например: пресс-служба полиции">
+
+  <button class="btn btn-main" id="make" type="button">Создать блок</button>
+
+  <div class="box" id="result" hidden>
+    <h2 style="font-size:20px;margin:18px 0 10px">Готовый блок</h2>
+    <pre id="out"></pre>
+    <button class="btn btn-alt" id="copy" type="button">Скопировать</button>
+    <span id="copied" aria-live="polite"></span>
+
+    <h2 style="font-size:20px;margin:30px 0 8px">Как опубликовать</h2>
+    <ol>
+      <li>Нажмите «Открыть news.js на GitHub» (ниже укажите ваш репозиторий).</li>
+      <li>Вставьте блок сразу после строки <code>window.NEWS = [</code>.</li>
+      <li>Нажмите «Commit changes». Через минуту новость появится на сайте.</li>
+    </ol>
+    <label for="repo">Ваш репозиторий на GitHub <small>(формат: логин/название)</small></label>
+    <input id="repo" placeholder="например: nistru360/site">
+    <a class="btn btn-alt" id="gh" href="#" target="_blank" rel="noopener">Открыть news.js на GitHub</a>
+    <div class="err" id="e-repo"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var d=new Date();
+  $('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  try{var r=localStorage.getItem('n360repo');if(r)$('repo').value=r}catch(e){}
+
+  function js(s){return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r?\n/g,' ')}
+  function tpl(s){return String(s).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${').replace(/\r/g,'')}
+
+  $('title').addEventListener('input',function(){$('e-title').textContent=''});
+  $('text').addEventListener('input',function(){$('e-text').textContent=''});
+
+  $('make').addEventListener('click',function(){
+    var title=$('title').value.trim(),text=$('text').value.trim(),ok=true;
+    if(!title){$('e-title').textContent='Введите заголовок';ok=false}
+    if(!text){$('e-text').textContent='Введите текст новости';ok=false}
+    if(!ok)return;
+    var date=$('date').value||new Date().toISOString().slice(0,10);
+    var id=date+'-'+Math.random().toString(36).slice(2,6);
+    var out='  {\n'+
+      '    id: "'+id+'",\n'+
+      '    date: "'+js(date)+'",\n'+
+      '    category: "'+js($('cat').value.trim()||'Новости')+'",\n'+
+      '    emoji: "'+js($('emoji').value.trim())+'",\n'+
+      '    title: "'+js(title)+'",\n'+
+      '    text: `'+tpl(text)+'`,\n'+
+      '    source: "'+js($('source').value.trim())+'"\n'+
+      '  },';
+    $('out').textContent=out;
+    $('result').hidden=false;
+    $('copied').textContent='';
+    $('result').scrollIntoView({behavior:'smooth'});
+  });
+
+  $('copy').addEventListener('click',function(){
+    var t=$('out').textContent;
+    function done(){$('copied').textContent='Скопировано'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel()})}else{sel()}
+    function sel(){var r=document.createRange();r.selectNodeContents($('out'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){$('copied').textContent='Выделите текст и скопируйте вручную'}}
+  });
+
+  $('gh').addEventListener('click',function(e){
+    var v=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,'');
+    if(!/^[\w.-]+\/[\w.-]+$/.test(v)){e.preventDefault();$('e-repo').textContent='Введите репозиторий в формате логин/название';return}
+    $('e-repo').textContent='';
+    try{localStorage.setItem('n360repo',v)}catch(x){}
+    this.href='https://github.com/'+v+'/edit/main/news.js';
+  });
+})();
+</script>
+</body>
+</html>
