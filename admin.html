@@ -4,127 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Добавить новость — Nistru360</title>
+<title>Редакция — Nistru360</title>
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#1800AD">
 <style>
-:root{--ink:#150B47;--muted:#57527F;--paper:#F5F4FC;--surface:#fff;--line:#DDD9F2;--navy:#1800AD;--accent:#FF751F}
-@media(prefers-color-scheme:dark){:root{--ink:#EEEBFF;--muted:#A9A3D6;--paper:#0A0624;--surface:#140C3C;--line:#2A2160;--navy:#6C59F5}}
+:root{--ink:#150B47;--muted:#57527F;--paper:#F5F4FC;--surface:#fff;--line:#DDD9F2;--ui:#1800AD;--orange:#FF751F;--danger:#B3261E}
+@media(prefers-color-scheme:dark){:root{--ink:#EEEBFF;--muted:#A9A3D6;--paper:#0A0624;--surface:#140C3C;--line:#2A2160;--ui:#6C59F5;--danger:#FF8A80}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:28px;margin:0 0 6px}
-p.hint{color:var(--muted);margin:0 0 24px}
+.bar{background:#1800AD;color:#fff}
+.bar .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.bar img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.bar b{flex:1;font-size:17px}
+.bar button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:7px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:26px 20px 70px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}
+h2{font-size:21px;margin:38px 0 12px}
+p.hint{color:var(--muted);margin:0 0 20px}
 label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--navy)}
-textarea{min-height:180px;resize:vertical}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--ui)}
+textarea{min-height:190px;resize:vertical}
 .row{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.row{grid-template-columns:90px 1fr 1fr}}
-.btn{display:inline-block;padding:13px 24px;border:0;border-radius:99px;font:700 16px system-ui,sans-serif;cursor:pointer;margin-top:22px;margin-right:10px;text-decoration:none}
-.btn-main{background:var(--accent);color:#14003F}
-.btn-alt{background:var(--navy);color:#fff}
-.err{color:#c0392b;font-size:14px;margin-top:6px;min-height:1em}
-pre{background:#0a2a4d;color:#e7f0f9;padding:16px;border-radius:6px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-ol{padding-left:1.2em;color:var(--muted)}
-.box{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+.btn{display:inline-block;padding:14px 26px;border:0;border-radius:99px;font:700 16px system-ui,sans-serif;cursor:pointer;margin:22px 10px 0 0}
+.btn-main{background:var(--orange);color:#14003F}
+.btn-alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.msg{margin-top:16px;padding:12px 16px;border-radius:10px;font-size:16px}
+.msg.ok{background:color-mix(in srgb,#1a9e55 18%,transparent)}
+.msg.bad{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.err{color:var(--danger);font-size:14px;min-height:1.2em;margin-top:4px}
+.item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;overflow-wrap:anywhere}
+.item .t small{color:var(--muted)}
+.mini{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.mini.del{color:var(--danger)}
+details{margin-top:26px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:6px 18px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+details ol{padding-left:1.3em;margin:6px 0 14px}
+details li{margin-bottom:8px}
 small{color:var(--muted)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="bar"><div class="in">
+  <img src="logo.png" alt="">
+  <b>Nistru360 · редакция</b>
+  <button id="logout" type="button" hidden>Выйти</button>
+</div></div>
+
 <div class="wrap">
-  <img src="logo.png" width="48" height="48" alt="" style="border-radius:50%;margin-bottom:12px;display:block"><h1>Добавить новость</h1>
-  <p class="hint">Заполните форму, скопируйте готовый блок и вставьте его в файл <code>news.js</code> на GitHub.</p>
 
-  <div class="row">
-    <div><label for="emoji">Смайлик</label><input id="emoji" value="🚨" maxlength="4"></div>
-    <div><label for="cat">Рубрика</label>
-      <input id="cat" list="cats" value="Происшествия">
-      <datalist id="cats"><option>Происшествия</option><option>Политика</option><option>Экономика</option><option>Общество</option><option>Спорт</option><option>Культура</option><option>Погода</option><option>Гагаузия</option></datalist>
+  <!-- вход -->
+  <section id="login">
+    <h1>Вход для редакции</h1>
+    <p class="hint">Вводится один раз. Дальше браузер запомнит вас на этом устройстве.</p>
+
+    <label for="repo">Репозиторий</label>
+    <input id="repo" value="nistru360/nistru360.github.io" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+    <label for="token">Секретный ключ</label>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="err" id="e-login"></div>
+
+    <button class="btn btn-main" id="enter" type="button">Войти</button>
+
+    <details>
+      <summary>Как получить секретный ключ (делается один раз)</summary>
+      <ol>
+        <li>Откройте github.com, нажмите на своё фото (вверху справа) → <b>Settings</b>.</li>
+        <li>В самом низу левого меню: <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b>.</li>
+        <li>Нажмите <b>Generate new token</b>. Название: <code>Nistru360 admin</code>. Срок: выберите самый длинный.</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → выберите <code>nistru360.github.io</code>.</li>
+        <li><b>Permissions</b> → <b>Repository permissions</b> → найдите <b>Contents</b> и поставьте <b>Read and write</b>.</li>
+        <li>Нажмите <b>Generate token</b> и скопируйте ключ. Он показывается один раз, сохраните его в надёжном месте.</li>
+      </ol>
+      <p class="hint" style="margin-bottom:12px">Ключ даёт доступ только к этому сайту. Никому его не показывайте. Если ключ утёк или телефон потерян, удалите ключ на той же странице GitHub (кнопка Delete), и доступ закроется.</p>
+    </details>
+  </section>
+
+  <!-- редактор -->
+  <section id="app" hidden>
+    <h1 id="formTitle">Новая новость</h1>
+    <p class="hint">После нажатия «Опубликовать» новость появится на сайте через 1–2 минуты.</p>
+
+    <div class="row">
+      <div><label for="emoji">Смайлик</label><input id="emoji" value="🚨" maxlength="4"></div>
+      <div><label for="cat">Рубрика</label>
+        <input id="cat" list="cats" value="Происшествия">
+        <datalist id="cats"><option>Происшествия</option><option>Политика</option><option>Экономика</option><option>Общество</option><option>Спорт</option><option>Культура</option><option>Погода</option><option>Гагаузия</option></datalist>
+      </div>
+      <div><label for="date">Дата</label><input id="date" type="date"></div>
     </div>
-    <div><label for="date">Дата</label><input id="date" type="date"></div>
-  </div>
 
-  <label for="title">Заголовок</label>
-  <input id="title" placeholder="Коротко и по делу">
-  <div class="err" id="e-title"></div>
+    <label for="title">Заголовок</label>
+    <input id="title" placeholder="Коротко и по делу">
 
-  <label for="text">Текст</label>
-  <textarea id="text" placeholder="Абзацы разделяйте пустой строкой.&#10;Строки, начинающиеся с «- », станут списком."></textarea>
-  <div class="err" id="e-text"></div>
+    <label for="text">Текст</label>
+    <textarea id="text" placeholder="Абзацы разделяйте пустой строкой.&#10;Строки, начинающиеся с «- », станут списком."></textarea>
 
-  <label for="source">Источник <small>(необязательно)</small></label>
-  <input id="source" placeholder="Например: пресс-служба полиции">
+    <label for="source">Источник <small>(необязательно)</small></label>
+    <input id="source" placeholder="Например: пресс-служба полиции">
 
-  <button class="btn btn-main" id="make" type="button">Создать блок</button>
+    <button class="btn btn-main" id="publish" type="button">Опубликовать</button>
+    <button class="btn btn-alt" id="cancel" type="button" hidden>Отменить редактирование</button>
+    <div class="msg" id="msg" hidden aria-live="polite"></div>
 
-  <div class="box" id="result" hidden>
-    <h2 style="font-size:20px;margin:18px 0 10px">Готовый блок</h2>
-    <pre id="out"></pre>
-    <button class="btn btn-alt" id="copy" type="button">Скопировать</button>
-    <span id="copied" aria-live="polite"></span>
-
-    <h2 style="font-size:20px;margin:30px 0 8px">Как опубликовать</h2>
-    <ol>
-      <li>Нажмите «Открыть news.js на GitHub» (ниже укажите ваш репозиторий).</li>
-      <li>Вставьте блок сразу после строки <code>window.NEWS = [</code>.</li>
-      <li>Нажмите «Commit changes». Через минуту новость появится на сайте.</li>
-    </ol>
-    <label for="repo">Ваш репозиторий на GitHub <small>(формат: логин/название)</small></label>
-    <input id="repo" placeholder="например: nistru360/site">
-    <a class="btn btn-alt" id="gh" href="#" target="_blank" rel="noopener">Открыть news.js на GitHub</a>
-    <div class="err" id="e-repo"></div>
-  </div>
+    <h2>Опубликованные новости</h2>
+    <div id="items"></div>
+  </section>
 </div>
 
 <script>
 (function(){
+  var API='https://api.github.com';
+  var S={repo:'',token:'',news:[],sha:'',editId:null};
   var $=function(i){return document.getElementById(i)};
-  var d=new Date();
-  $('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  try{var r=localStorage.getItem('n360repo');if(r)$('repo').value=r}catch(e){}
+  var KEY='n360admin';
 
+  function hdr(extra){
+    var h={'Authorization':'Bearer '+S.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    for(var k in (extra||{}))h[k]=extra[k];return h;
+  }
+  function enc(str){var b=new TextEncoder().encode(str),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
+  function dec(b){var s=atob(b.replace(/\s/g,'')),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new TextDecoder().decode(a)}
   function js(s){return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r?\n/g,' ')}
   function tpl(s){return String(s).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${').replace(/\r/g,'')}
 
-  $('title').addEventListener('input',function(){$('e-title').textContent=''});
-  $('text').addEventListener('input',function(){$('e-text').textContent=''});
+  function human(status){
+    if(status===401)return 'Ключ неверный или срок его действия истёк.';
+    if(status===403)return 'У ключа нет права записи. Нужно: Contents → Read and write.';
+    if(status===404)return 'Репозиторий или файл news.js не найден, либо у ключа нет к нему доступа.';
+    if(status===409||status===422)return 'Файл только что изменился. Нажмите ещё раз.';
+    return 'Не получилось связаться с GitHub (код '+status+'). Проверьте интернет и попробуйте снова.';
+  }
+  function fail(status){var e=new Error(human(status));e.status=status;return e}
 
-  $('make').addEventListener('click',function(){
-    var title=$('title').value.trim(),text=$('text').value.trim(),ok=true;
-    if(!title){$('e-title').textContent='Введите заголовок';ok=false}
-    if(!text){$('e-text').textContent='Введите текст новости';ok=false}
-    if(!ok)return;
-    var date=$('date').value||new Date().toISOString().slice(0,10);
-    var id=date+'-'+Math.random().toString(36).slice(2,6);
-    var out='  {\n'+
-      '    id: "'+id+'",\n'+
-      '    date: "'+js(date)+'",\n'+
-      '    category: "'+js($('cat').value.trim()||'Новости')+'",\n'+
-      '    emoji: "'+js($('emoji').value.trim())+'",\n'+
-      '    title: "'+js(title)+'",\n'+
-      '    text: `'+tpl(text)+'`,\n'+
-      '    source: "'+js($('source').value.trim())+'"\n'+
-      '  },';
-    $('out').textContent=out;
-    $('result').hidden=false;
-    $('copied').textContent='';
-    $('result').scrollIntoView({behavior:'smooth'});
+  async function load(){
+    var r=await fetch(API+'/repos/'+S.repo+'/contents/news.js',{headers:hdr(),cache:'no-store'});
+    if(!r.ok)throw fail(r.status);
+    var j=await r.json();
+    S.sha=j.sha;
+    var w={};new Function('window',dec(j.content))(w);
+    S.news=Array.isArray(w.NEWS)?w.NEWS:[];
+  }
+
+  var HEAD='// Новости Nistru360. Файл обновляется автоматически через admin.html.\n'+
+           '// В тексте: пустая строка = новый абзац; строки, начинающиеся с "- ", = список.\n\n'+
+           'window.NEWS = [\n';
+  function block(n){
+    return '  {\n'+
+      '    id: "'+js(n.id)+'",\n'+
+      '    date: "'+js(n.date)+'",\n'+
+      '    category: "'+js(n.category||'')+'",\n'+
+      '    emoji: "'+js(n.emoji||'')+'",\n'+
+      '    title: "'+js(n.title)+'",\n'+
+      '    text: `'+tpl(n.text)+'`,\n'+
+      '    source: "'+js(n.source||'')+'"\n'+
+      '  }';
+  }
+  function build(){return HEAD+S.news.map(block).join(',\n')+'\n];\n'}
+
+  async function save(message){
+    var r=await fetch(API+'/repos/'+S.repo+'/contents/news.js',{
+      method:'PUT',headers:hdr({'Content-Type':'application/json'}),
+      body:JSON.stringify({message:message,content:enc(build()),sha:S.sha})
+    });
+    if(!r.ok)throw fail(r.status);
+    var j=await r.json();S.sha=j.content.sha;
+  }
+
+  function show(kind,text){var m=$('msg');m.className='msg '+kind;m.textContent=text;m.hidden=false}
+  function hide(){$('msg').hidden=true}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+  function resetForm(){
+    S.editId=null;
+    $('formTitle').textContent='Новая новость';
+    $('publish').textContent='Опубликовать';
+    $('cancel').hidden=true;
+    $('title').value='';$('text').value='';$('source').value='';$('date').value=today();
+  }
+
+  function renderItems(){
+    var box=$('items');box.textContent='';
+    var list=S.news.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+    if(!list.length){var p=document.createElement('p');p.className='hint';p.textContent='Пока новостей нет.';box.appendChild(p);return}
+    list.forEach(function(n){
+      var row=document.createElement('div');row.className='item';
+      var t=document.createElement('div');t.className='t';
+      var b=document.createElement('b');b.textContent=(n.emoji?n.emoji+' ':'')+n.title;
+      var s=document.createElement('small');s.textContent=n.date+(n.category?' · '+n.category:'');
+      t.appendChild(b);t.appendChild(s);
+      var e=document.createElement('button');e.className='mini';e.type='button';e.textContent='Править';
+      e.onclick=function(){edit(n)};
+      var d=document.createElement('button');d.className='mini del';d.type='button';d.textContent='Удалить';
+      d.onclick=function(){del(n)};
+      row.appendChild(t);row.appendChild(e);row.appendChild(d);box.appendChild(row);
+    });
+  }
+
+  function edit(n){
+    S.editId=n.id;
+    $('formTitle').textContent='Редактирование новости';
+    $('publish').textContent='Сохранить изменения';
+    $('cancel').hidden=false;
+    $('emoji').value=n.emoji||'';$('cat').value=n.category||'';$('date').value=n.date;
+    $('title').value=n.title;$('text').value=n.text;$('source').value=n.source||'';
+    hide();window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  async function del(n){
+    if(!confirm('Удалить новость «'+n.title+'»? Это нельзя отменить.'))return;
+    try{
+      await load();
+      S.news=S.news.filter(function(x){return x.id!==n.id});
+      await save('Удалена новость: '+n.title);
+      renderItems();show('ok','Новость удалена. С сайта она исчезнет через 1–2 минуты.');
+    }catch(err){show('bad',err.message)}
+  }
+
+  $('publish').addEventListener('click',async function(){
+    var title=$('title').value.trim(),text=$('text').value.trim();
+    if(!title||!text){show('bad','Заполните заголовок и текст.');return}
+    var btn=this;btn.disabled=true;hide();
+    try{
+      await load();
+      var item={
+        id:S.editId||(($('date').value||today())+'-'+Math.random().toString(36).slice(2,6)),
+        date:$('date').value||today(),
+        category:$('cat').value.trim()||'Новости',
+        emoji:$('emoji').value.trim(),
+        title:title,text:text,source:$('source').value.trim()
+      };
+      var found=false;
+      S.news=S.news.map(function(x){if(x.id===item.id){found=true;return item}return x});
+      if(!found)S.news.unshift(item);
+      await save((found?'Изменена новость: ':'Новая новость: ')+title);
+      var wasEdit=found;resetForm();renderItems();
+      show('ok',wasEdit?'Изменения сохранены. На сайте обновятся через 1–2 минуты.':'Опубликовано. На сайте новость появится через 1–2 минуты.');
+    }catch(err){show('bad',err.message)}
+    btn.disabled=false;
   });
 
-  $('copy').addEventListener('click',function(){
-    var t=$('out').textContent;
-    function done(){$('copied').textContent='Скопировано'}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel()})}else{sel()}
-    function sel(){var r=document.createRange();r.selectNodeContents($('out'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){$('copied').textContent='Выделите текст и скопируйте вручную'}}
+  $('cancel').addEventListener('click',function(){resetForm();hide()});
+
+  async function enter(auto){
+    S.repo=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,'');
+    S.token=$('token').value.trim();
+    $('e-login').textContent='';
+    if(!/^[\w.-]+\/[\w.-]+$/.test(S.repo)){$('e-login').textContent='Репозиторий в формате логин/название';return}
+    if(!S.token){$('e-login').textContent='Вставьте секретный ключ';return}
+    var btn=$('enter');btn.disabled=true;
+    try{
+      await load();
+      try{localStorage.setItem(KEY,JSON.stringify({repo:S.repo,token:S.token}))}catch(e){}
+      $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;
+      resetForm();renderItems();
+    }catch(err){
+      if(auto){try{localStorage.removeItem(KEY)}catch(e){}}
+      $('e-login').textContent=err.message||'Не удалось войти';
+    }
+    btn.disabled=false;
+  }
+
+  $('enter').addEventListener('click',function(){enter(false)});
+  $('token').addEventListener('keydown',function(e){if(e.key==='Enter')enter(false)});
+  $('logout').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    S.token='';$('token').value='';$('app').hidden=true;$('login').hidden=false;$('logout').hidden=true;
   });
 
-  $('gh').addEventListener('click',function(e){
-    var v=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,'');
-    if(!/^[\w.-]+\/[\w.-]+$/.test(v)){e.preventDefault();$('e-repo').textContent='Введите репозиторий в формате логин/название';return}
-    $('e-repo').textContent='';
-    try{localStorage.setItem('n360repo',v)}catch(x){}
-    this.href='https://github.com/'+v+'/edit/main/news.js';
-  });
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved&&saved.repo&&saved.token){$('repo').value=saved.repo;$('token').value=saved.token;enter(true)}
+  }catch(e){}
 })();
 </script>
 </body>

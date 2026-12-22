@@ -255,7 +255,7 @@ footer li{margin-bottom:9px}
     </div>
     <div class="copy">
       <span>© <span id="year">2026</span> Nistru360. Все права защищены.</span>
-      <span>При использовании материалов ссылка на Nistru360 обязательна.</span>
+      <span>При использовании материалов ссылка на Nistru360 обязательна. · <a href="admin.html" rel="nofollow">Для редакции</a></span>
     </div>
   </div>
 </footer>
@@ -306,7 +306,10 @@ footer li{margin-bottom:9px}
     var list=$('list');list.textContent='';
     var items=NEWS.filter(matches);
     if(state.cat==='Все'&&!state.q&&NEWS.length>1)items=items.filter(function(n){return n!==NEWS[0]});
-    $('empty').hidden=items.length>0||(NEWS.length===1&&state.cat==='Все'&&!state.q);
+    var em=$('empty');
+    if(!NEWS.length){em.textContent='Новостей пока нет. Загляните позже или читайте нас в Telegram.';em.hidden=false;$('chips').hidden=true;document.querySelector('.search').hidden=true;return}
+    em.textContent='Ничего не найдено. Попробуйте другой запрос или рубрику.';
+    em.hidden=items.length>0||(NEWS.length===1&&state.cat==='Все'&&!state.q);
     items.forEach(function(n){
       var a=el('a','row');a.href='#n-'+n.id;
       var x=parse(n.date),dt=el('div','date');
