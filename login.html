@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вход — Nistru360</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{--ink:#150B47;--muted:#57527F;--surface:#fff;--line:#DDD9F2;--ui:#1800AD;--orange:#FF751F;--danger:#B3261E}
+@media(prefers-color-scheme:dark){:root{--ink:#EEEBFF;--muted:#A9A3D6;--surface:#140C3C;--line:#2A2160;--ui:#6C59F5;--danger:#FF8A80}}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:#1800AD;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em;margin:6px 0 26px}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.brand b{color:#FF751F}
+.panel{width:100%;max-width:420px;background:var(--surface);border-radius:16px;padding:26px 24px 24px;box-shadow:0 24px 60px -20px rgba(5,0,40,.7)}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:color-mix(in srgb,var(--line) 55%,transparent);padding:5px;border-radius:99px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:10px;border-radius:99px;font:700 15px system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ui);color:#fff}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--ui)}
+.go{width:100%;margin-top:22px;padding:15px;border:0;border-radius:99px;background:var(--orange);color:#14003F;font:700 17px system-ui,sans-serif;cursor:pointer}
+.go[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:15px}
+.msg.bad{background:color-mix(in srgb,var(--danger) 15%,transparent);color:var(--danger)}
+.msg.ok{background:color-mix(in srgb,#1a9e55 18%,transparent)}
+.warn{background:#fff4e5;color:#5a2d00;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.back{margin-top:22px;color:#d6d0ff;text-decoration:none;font-weight:600}
+.back:hover{color:#fff;text-decoration:underline}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="brand" href="index.html"><img src="logo.png" alt=""><span>Nistru<b>360</b></span></a>
+
+<main class="panel">
+  <div class="warn" id="warn" hidden>Вход ещё не настроен: впишите данные Supabase в файл <b>config.js</b> (инструкция в чате).</div>
+
+  <h1 id="h">Вход</h1>
+  <p class="sub" id="s">Войдите в свой аккаунт.</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-in" aria-selected="true">Вход</button>
+    <button type="button" role="tab" id="t-up" aria-selected="false">Регистрация</button>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="email">Почта</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+    <label for="pw">Пароль</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div id="pw2box" hidden>
+      <label for="pw2">Повторите пароль</label>
+      <input id="pw2" type="password" autocomplete="new-password">
+    </div>
+    <button class="go" id="go" type="submit">Войти</button>
+  </form>
+  <div class="msg" id="msg" hidden aria-live="polite"></div>
+</main>
+
+<a class="back" href="index.html">← На сайт</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sb=window.N360.client(), mode='in';
+  if(!sb)$('warn').hidden=false;
+
+  function msg(kind,t){var m=$('msg');m.className='msg '+kind;m.textContent=t;m.hidden=false}
+  function setMode(m){
+    mode=m;var up=m==='up';
+    $('t-in').setAttribute('aria-selected',String(!up));$('t-up').setAttribute('aria-selected',String(up));
+    $('h').textContent=up?'Регистрация':'Вход';
+    $('s').textContent=up?'Создайте аккаунт, это займёт минуту.':'Войдите в свой аккаунт.';
+    $('go').textContent=up?'Создать аккаунт':'Войти';
+    $('pw2box').hidden=!up;
+    $('pw').autocomplete=up?'new-password':'current-password';
+    $('msg').hidden=true;
+  }
+  $('t-in').onclick=function(){setMode('in')};
+  $('t-up').onclick=function(){setMode('up')};
+
+  function nice(e){
+    var t=(e&&e.message)||'';
+    if(/Invalid login credentials/i.test(t))return 'Неверная почта или пароль.';
+    if(/Email not confirmed/i.test(t))return 'Почта не подтверждена. Откройте письмо от Nistru360 и нажмите ссылку.';
+    if(/already registered|already been registered/i.test(t))return 'Этот адрес уже зарегистрирован. Перейдите на вкладку «Вход».';
+    if(/Password should be at least/i.test(t))return 'Пароль слишком короткий: нужно не меньше 6 символов.';
+    if(/rate limit|too many/i.test(t))return 'Слишком много попыток. Подождите немного и повторите.';
+    if(/valid email|invalid format/i.test(t))return 'Проверьте адрес почты.';
+    return 'Не получилось: '+t;
+  }
+
+  // после входа: админ -> редакция, остальные -> сайт
+  async function route(session){
+    var r=await sb.from('profiles').select('role').eq('id',session.user.id).single();
+    var admin=!r.error&&r.data&&r.data.role==='admin';
+    location.replace(admin?'admin.html':'index.html');
+  }
+
+  $('f').addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(!sb){msg('bad','Вход ещё не настроен.');return}
+    var email=$('email').value.trim(),pw=$('pw').value;
+    if(!email||!pw){msg('bad','Введите почту и пароль.');return}
+    if(mode==='up'){
+      if(pw.length<6){msg('bad','Пароль должен быть не короче 6 символов.');return}
+      if(pw!==$('pw2').value){msg('bad','Пароли не совпадают.');return}
+    }
+    var btn=$('go');btn.disabled=true;$('msg').hidden=true;
+    try{
+      var res=mode==='up'?await sb.auth.signUp({email:email,password:pw}):await sb.auth.signInWithPassword({email:email,password:pw});
+      if(res.error){msg('bad',nice(res.error))}
+      else if(res.data&&res.data.session){await route(res.data.session)}
+      else{msg('ok','Аккаунт создан. Мы отправили письмо: откройте его и подтвердите адрес, потом войдите.')}
+    }catch(err){msg('bad',nice(err))}
+    btn.disabled=false;
+  });
+
+  // уже вошли
+  if(sb){sb.auth.getSession().then(function(r){if(r.data&&r.data.session)route(r.data.session)})}
+})();
+</script>
+</body>
+</html>
