@@ -260,10 +260,10 @@ footer li{margin-bottom:9px}
   </div>
 </footer>
 
-<script src="news.js"></script>
 <script>
 (function(){
-  var NEWS=(window.NEWS||[]).slice().sort(function(a,b){return b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))});
+  var NEWS=[];
+  function sortNews(a){return a.slice().sort(function(x,y){return String(y.date).localeCompare(String(x.date))||String(y.id).localeCompare(String(x.id))})}
   var $=function(id){return document.getElementById(id)};
   var state={cat:'Все',q:''};
   $('year').textContent=new Date().getFullYear();
@@ -374,7 +374,10 @@ footer li{margin-bottom:9px}
 
   $('q').addEventListener('input',function(e){state.q=e.target.value.trim();renderList()});
   window.addEventListener('hashchange',route);
-  renderLead();renderChips();renderList();route();
+  fetch('news.json?'+Date.now(),{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():[]})
+    .catch(function(){return[]})
+    .then(function(d){NEWS=sortNews(Array.isArray(d)?d:[]);renderLead();renderChips();renderList();route()});
 })();
 </script>
 </body>
