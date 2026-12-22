@@ -7,8 +7,8 @@
 <title>Добавить новость — Nistru360</title>
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{--ink:#10243b;--muted:#566779;--paper:#f2f5f8;--surface:#fff;--line:#d3dce6;--navy:#0F3D6E;--accent:#F07B2B}
-@media(prefers-color-scheme:dark){:root{--ink:#e7edf4;--muted:#9db0c4;--paper:#0b1623;--surface:#112033;--line:#233851;--navy:#1d5fa6}}
+:root{--ink:#150B47;--muted:#57527F;--paper:#F5F4FC;--surface:#fff;--line:#DDD9F2;--navy:#1800AD;--accent:#FF751F}
+@media(prefers-color-scheme:dark){:root{--ink:#EEEBFF;--muted:#A9A3D6;--paper:#0A0624;--surface:#140C3C;--line:#2A2160;--navy:#6C59F5}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
@@ -20,8 +20,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 textarea{min-height:180px;resize:vertical}
 .row{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.row{grid-template-columns:90px 1fr 1fr}}
-.btn{display:inline-block;padding:13px 22px;border:0;border-radius:6px;font:700 16px system-ui,sans-serif;cursor:pointer;margin-top:22px;margin-right:10px;text-decoration:none}
-.btn-main{background:var(--accent);color:#1a0e04}
+.btn{display:inline-block;padding:13px 24px;border:0;border-radius:99px;font:700 16px system-ui,sans-serif;cursor:pointer;margin-top:22px;margin-right:10px;text-decoration:none}
+.btn-main{background:var(--accent);color:#14003F}
 .btn-alt{background:var(--navy);color:#fff}
 .err{color:#c0392b;font-size:14px;margin-top:6px;min-height:1em}
 pre{background:#0a2a4d;color:#e7f0f9;padding:16px;border-radius:6px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
@@ -32,7 +32,7 @@ small{color:var(--muted)}
 </head>
 <body>
 <div class="wrap">
-  <h1>Добавить новость</h1>
+  <img src="logo.png" width="48" height="48" alt="" style="border-radius:50%;margin-bottom:12px;display:block"><h1>Добавить новость</h1>
   <p class="hint">Заполните форму, скопируйте готовый блок и вставьте его в файл <code>news.js</code> на GitHub.</p>
 
   <div class="row">
