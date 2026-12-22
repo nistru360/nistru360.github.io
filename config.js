@@ -1,3 +1,2 @@
-// Адрес вашего сервера редакции (Cloudflare Worker).
-// Когда создадите сервер, пришлите адрес Claude: он впишет его сюда.
-window.N360 = { API: "https://ВАШ-СЕРВЕР.workers.dev" };
+// Адрес сервера редакции (Cloudflare Worker).
+window.N360 = { API: "https://nistru360-admin.nistru360.workers.dev" };
