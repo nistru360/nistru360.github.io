@@ -6,44 +6,43 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Редакция — Nistru360</title>
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="admin.webmanifest">
-<meta name="theme-color" content="#1800AD">
+<meta name="theme-color" content="#0B0B0B">
 <style>
-:root{--ink:#150B47;--muted:#57527F;--paper:#F5F4FC;--surface:#fff;--line:#DDD9F2;--ui:#1800AD;--orange:#FF751F;--danger:#B3261E}
-@media(prefers-color-scheme:dark){:root{--ink:#EEEBFF;--muted:#A9A3D6;--paper:#0A0624;--surface:#140C3C;--line:#2A2160;--ui:#6C59F5;--danger:#FF8A80}}
+:root{color-scheme:light;--ink:#0B0B0B;--muted:#5B5850;--paper:#F6F3EC;--surface:#fff;--line:#DCD6C6;--ui:#0B0B0B;--orange:#FFBD59;--danger:#B3261E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.bar{background:#1800AD;color:#fff}
+.bar{background:#0B0B0B;color:#fff;border-bottom:4px solid #FFBD59}
 .bar .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
-.bar img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.bar img{width:38px;height:38px;border-radius:4px;display:block}
 .bar b{flex:1;font-size:17px}
-.bar button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:7px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.bar button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:8px;padding:7px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:26px 20px 70px}
 h1{font-size:26px;line-height:1.2;margin:0 0 8px}
 h2{font-size:21px;margin:38px 0 12px}
 p.hint{color:var(--muted);margin:0 0 20px}
 label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
-input,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input,textarea{width:100%;padding:12px 14px;border:2px solid #0B0B0B;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
 input:focus,textarea:focus{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--ui)}
 textarea{min-height:190px;resize:vertical}
 .row{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.row{grid-template-columns:90px 1fr 1fr}}
-.btn{display:inline-block;padding:14px 26px;border:0;border-radius:99px;font:700 16px system-ui,sans-serif;cursor:pointer;margin:22px 10px 0 0}
-.btn-main{background:var(--orange);color:#14003F}
-.btn-alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn{display:inline-block;padding:14px 26px;border:2px solid transparent;border-radius:8px;font:700 16px system-ui,sans-serif;cursor:pointer;margin:22px 10px 0 0}
+.btn-main{background:var(--orange);color:#0B0B0B;border:2px solid #0B0B0B;box-shadow:4px 4px 0 #0B0B0B}
+.btn-alt{background:#fff;color:var(--ink);border:2px solid #0B0B0B}
 .btn[disabled]{opacity:.55;cursor:wait}
 .msg{margin-top:16px;padding:12px 16px;border-radius:10px;font-size:16px}
-.msg.ok{background:color-mix(in srgb,#1a9e55 18%,transparent)}
+.msg.ok{background:#DDF2E2}
 .msg.bad{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
 .err{color:var(--danger);font-size:15px;min-height:1.2em;margin-top:8px}
 .item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .item .t{flex:1;min-width:0}
 .item .t b{display:block;overflow-wrap:anywhere}
 .item .t small{color:var(--muted)}
-.mini{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.mini{background:#fff;border:2px solid #0B0B0B;color:var(--ink);border-radius:8px;padding:7px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
 .mini.del{color:var(--danger)}
-.warn{background:#fff4e5;color:#5a2d00;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.warn{background:#FFE9BF;color:#4a2f00;border-radius:10px;padding:12px 14px;margin-bottom:16px}
 small{color:var(--muted)}
 [hidden]{display:none!important}
 </style>
